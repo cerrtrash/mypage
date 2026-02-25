@@ -1,0 +1,95 @@
+{
+    "nav": {
+        "about": "Sobre mí",
+        "projects": "Proyectos",
+        "random": "Blog",
+        "contact": "Contacto"
+    },
+    "modals": {
+        "about": {
+            "title": "Sobre mí",
+            "description": "¡Hola! Soy un estudiante de Ingeniería en Desarrollo de Software de El Salvador. Me considero un entusiasta de la lógica y la resolución de problemas, siempre buscando proyectos que me saquen de mi zona de confort y me obliguen a aprender algo nuevo. Mi filosofía de desarrollo se basa en la elegancia del código limpio y la implementación de buenas prácticas que garanticen la sostenibilidad de cada producto. Lo que más disfruto de este camino es la oportunidad de colaborar y compartir conocimientos; creo que la mejor forma de consolidar lo que sé es ayudando a otros a entenderlo también."
+        },
+        "projects": {
+            "title": "Mis Proyectos",
+            "list": [
+                {
+                    "id": "p1",
+                    "title": "MarkZero",
+                    "shortDescription": "Creador de sitios webs estáticos creados con markdown",
+                    "image": "markzero.png",
+                    "tags": [
+                        "Python"
+                    ],
+                    "year": "2026",
+                    "status": "En Desarrollo",
+                    "blocks": [
+                        {
+                            "type": "text",
+                            "content": "MarkZero es un creador de sitios webs estáticos creados con markdown, usando estilos predefinidos los cuales pueden ser personalizables ya que son CSS!!"
+                        },
+                        {
+                            "type": "image",
+                            "url": "markzerowork.GIF",
+                            "caption": "Configura y crea fácilmente todas las páginas que te imagines!!"
+                        },
+                        {
+                            "type": "text",
+                            "content": "MarkZero fue creado con la necesidad de rapidez a la hora de documentar, con MarkZero podrás crear muchas páginas de manera fácil y sin configurar mucho!!"
+                        },
+                        {
+                            "type": "text",
+                            "content": "Este proyecto continúa en desarrollo activo para incluir más temas, mejores optimizaciones de SEO y una CLI aún más potente. ¡Mantente atento a las actualizaciones!"
+                        },
+                        {
+                            "type": "buttons",
+                            "items": [
+                                {
+                                    "label": "Sitio Web",
+                                    "url": "https://markzero.site",
+                                    "icon": "globe"
+                                },
+                                {
+                                    "label": "GitHub",
+                                    "url": "https://github.com/cerrtrash/markzero",
+                                    "icon": "github"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "random": {
+            "title": "Bitácora",
+            "description": "Actualizaciones, pensamientos y cosas random.",
+            "posts": [
+                {
+                    "id": "post-1",
+                    "title": "Lanzamiento de MarkZero",
+                    "date": "2024-02-13",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": "Hoy finalmente publiqué la primera versión estable de MarkZero. Fue un reto manejar los parsers de Markdown pero el resultado vale la pena."
+                        },
+                        {
+                            "type": "media",
+                            "url": "markzero.png"
+                        },
+                        {
+                            "type": "text",
+                            "text": "¡Espero que les sirva para sus documentaciones!"
+                        }
+                    ]
+                }
+            ]
+        },
+        "contact": {
+            "title": "Contacto",
+            "description": "Por el momento no estoy recibiendo mensajes nuevos, pero puedes seguirme en mis redes sociales para estar al tanto de lo que hago.",
+            "buttonText": "No Disponible",
+            "email": "hello@danielcerritos.com"
+        }
+    }
+}

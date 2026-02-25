@@ -1,0 +1,202 @@
+---
+import ModalWrapper from "./ModalWrapper.astro";
+import esData from "../data/es.json";
+import enData from "../data/en.json";
+
+const translations = { es: esData, en: enData };
+const projects = translations.es.modals.projects.list;
+
+const Icons = {
+    ExternalLink: `<svg stroke="currentColor" fill="none" stroke-width="3" viewBox="0 0 24 24" height="18" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`,
+    ChevronRight: `<svg stroke="currentColor" fill="none" stroke-width="3" viewBox="0 0 24 24" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>`,
+};
+---
+
+<ModalWrapper id="projects" title="Mis Proyectos" maxWidth="lg:max-w-4xl">
+    <div class="relative w-full">
+        <div
+            id="projects-list"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 pb-10 transition-all duration-500 ease-in-out opacity-100"
+        >
+            {
+                projects.map((item) => (
+                    <button
+                        class="project-trigger group relative flex flex-col w-full bg-white dark:bg-white/5 rounded-[2.5rem] overflow-hidden transition-all active:scale-[0.97] border border-black/5 dark:border-white/5 shadow-sm"
+                        data-id={item.id}
+                    >
+                        <div class="aspect-video overflow-hidden">
+                            <img
+                                src={item.image}
+                                loading="eager"
+                                decoding="async"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            />
+                        </div>
+                        <div class="p-4 flex items-center justify-between w-full">
+                            <div class="text-left overflow-hidden">
+                                <h3 class="project-title text-lg font-bold dark:text-white mb-0.5 truncate">
+                                    {item.title}
+                                </h3>
+                                <p class="project-desc text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+                                    {item.shortDescription}
+                                </p>
+                            </div>
+                            <div class="w-8 h-8 shrink-0 bg-[#007AFF] rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                                <Fragment set:html={Icons.ChevronRight} />
+                            </div>
+                        </div>
+                    </button>
+                ))
+            }
+        </div>
+
+        <div
+            id="project-detail"
+            class="opacity-0 pointer-events-none translate-y-4 transition-all duration-500 ease-in-out absolute inset-0 py-0"
+        >
+            <div id="project-detail-content"></div>
+        </div>
+    </div>
+</ModalWrapper>
+
+<script>
+    import esData from "../data/es.json";
+    import enData from "../data/en.json";
+    const translations: any = { es: esData, en: enData };
+    let currentLang = localStorage.getItem("lang") || "es";
+
+    const listContainer = document.getElementById("projects-list");
+    const detailContainer = document.getElementById("project-detail");
+    const detailContent = document.getElementById("project-detail-content");
+    const backBtn = document.getElementById("projects-back");
+    const titleEl = document.querySelector(
+        "#projects-overlay .modal-title-text",
+    );
+    const modalContent = document.getElementById("projects-content");
+
+    const Icons = {
+        ExternalLink: `<svg stroke="currentColor" fill="none" stroke-width="3" viewBox="0 0 24 24" height="18" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`,
+    };
+
+    async function showDetail(projectId: string) {
+        const project = translations[currentLang].modals.projects.list.find(
+            (p: any) => p.id === projectId,
+        );
+        if (!project || !detailContent) return;
+
+        listContainer?.classList.replace("opacity-100", "opacity-0");
+        listContainer?.classList.add("pointer-events-none", "translate-y-4");
+
+        setTimeout(() => {
+            if (listContainer) listContainer.style.display = "none";
+            if (detailContainer) {
+                detailContainer.style.position = "relative";
+                detailContainer.classList.replace("opacity-0", "opacity-100");
+                detailContainer.classList.remove(
+                    "pointer-events-none",
+                    "translate-y-4",
+                );
+            }
+
+            detailContent.innerHTML = `
+                <div class="space-y-6 pb-10">
+                    <div class="rounded-3xl overflow-hidden bg-black/5 dark:bg-white/5 flex items-center justify-center border border-black/5 dark:border-white/5">
+                        <img src="${project.image}" fetchpriority="high" loading="eager" class="max-h-[280px] w-auto object-contain" />
+                    </div>
+                    <div class="px-2">
+                        <h2 class="text-2xl font-black text-black dark:text-white tracking-tight mb-3">${project.title}</h2>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            ${project.tags.map((t: any) => `<span class="px-3 py-1 bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">${t}</span>`).join("")}
+                        </div>
+                        <div class="space-y-6">
+                            ${(project.blocks || [])
+                                .map((block: any) => {
+                                    if (block.type === "text")
+                                        return `<p class="text-slate-600 dark:text-slate-400 text-base font-medium leading-relaxed">${block.content}</p>`;
+                                    if (block.type === "image")
+                                        return `<div class="mx-auto max-w-sm rounded-2xl overflow-hidden border border-black/5 dark:border-white/10 my-6 bg-black/5"><img src="${block.url}" class="w-full h-auto object-contain block" /></div>`;
+                                    if (block.type === "buttons")
+                                        return `
+                                    <div class="flex flex-wrap gap-4 pt-6">
+                                        ${block.items
+                                            .map(
+                                                (btn: any) => `
+                                            <a href="${btn.url}" target="_blank" class="flex-1 min-w-[140px] flex items-center justify-center gap-3 p-4 bg-[#007AFF] text-white rounded-[1.5rem] font-bold text-base tracking-tight shadow-xl shadow-blue-500/20 active:scale-95 transition-all">
+                                                <span>${btn.label}</span> ${Icons.ExternalLink}
+                                            </a>
+                                        `,
+                                            )
+                                            .join("")}
+                                    </div>`;
+                                    return "";
+                                })
+                                .join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modalContent?.classList.remove("lg:max-w-4xl");
+            modalContent?.classList.add("sm:max-w-lg");
+
+            backBtn?.classList.remove("hidden");
+            backBtn?.classList.add("flex");
+            if (titleEl) titleEl.textContent = project.title;
+        }, 300);
+    }
+
+    function hideDetail() {
+        detailContainer?.classList.replace("opacity-100", "opacity-0");
+        detailContainer?.classList.add("pointer-events-none", "translate-y-4");
+
+        setTimeout(() => {
+            if (detailContainer) detailContainer.style.position = "absolute";
+            if (listContainer) {
+                listContainer.style.display = "grid";
+                listContainer.classList.replace("opacity-0", "opacity-100");
+                listContainer.classList.remove(
+                    "pointer-events-none",
+                    "translate-y-4",
+                );
+            }
+
+            backBtn?.classList.add("hidden");
+            backBtn?.classList.remove("flex");
+            if (titleEl)
+                titleEl.textContent =
+                    translations[currentLang].modals.projects.title;
+
+            modalContent?.classList.add("lg:max-w-4xl");
+            modalContent?.classList.remove("sm:max-w-lg");
+        }, 300);
+    }
+
+    document.querySelectorAll(".project-trigger").forEach((btn) => {
+        btn.addEventListener("click", () =>
+            showDetail(btn.getAttribute("data-id")!),
+        );
+    });
+
+    backBtn?.addEventListener("click", hideDetail);
+
+    window.addEventListener("langChanged", (e: any) => {
+        currentLang = e.detail;
+        if (!detailContainer?.classList.contains("hidden")) {
+            hideDetail();
+        }
+
+        document.querySelectorAll(".project-trigger").forEach((btn, i) => {
+            const data = translations[currentLang].modals.projects.list[i];
+            const title = btn.querySelector(".project-title");
+            const desc = btn.querySelector(".project-desc");
+            if (title) title.textContent = data.title;
+            if (desc) desc.textContent = data.shortDescription;
+        });
+        if (titleEl && detailContainer?.classList.contains("hidden")) {
+            titleEl.textContent =
+                translations[currentLang].modals.projects.title;
+        }
+    });
+
+    window.addEventListener("open-modal-projects", hideDetail);
+</script>

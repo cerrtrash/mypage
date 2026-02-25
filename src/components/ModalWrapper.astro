@@ -1,0 +1,125 @@
+---
+interface Props {
+    id: string;
+    title: string;
+    maxWidth?: string;
+    showBack?: boolean;
+}
+
+const { id, title, maxWidth = "sm:max-w-xl", showBack = false } = Astro.props;
+---
+
+<div
+    id={`${id}-overlay`}
+    class="modal-overlay fixed inset-0 z-[1000] invisible opacity-0 transition-all duration-500 pointer-events-none"
+    role="dialog"
+    aria-modal="true"
+>
+    <div class="absolute inset-0 bg-black/20 dark:bg-black/60 backdrop-blur-sm">
+    </div>
+
+    <div
+        class="absolute inset-0 flex items-center justify-center p-0 sm:p-6 lg:p-12"
+    >
+        <div
+            id={`${id}-content`}
+            class={`modal-content-box bg-[#F2F2F7]/95 dark:bg-[#1C1C1E]/95 backdrop-blur-2xl w-full h-full sm:h-auto sm:max-h-[85vh] ${maxWidth} sm:rounded-[3rem] relative shadow-[0_32px_80px_-20px_rgba(0,0,0,0.3)] flex flex-col transform translate-y-full sm:translate-y-12 sm:scale-95 transition-all duration-500 ease-[cubic-bezier(0.32,1,0.2,1)] overflow-hidden border border-white/20 dark:border-white/5`}
+        >
+            <header
+                class="sticky top-0 z-[100] flex items-center justify-between px-6 py-4 bg-white/50 dark:bg-[#1C1C1E]/50 backdrop-blur-md border-b border-black/5 dark:border-white/5"
+            >
+                <button
+                    id={`${id}-back`}
+                    class={`${showBack ? "flex" : "hidden"} p-2 -ml-2 text-[#007AFF] font-bold items-center gap-1 active:opacity-50 transition-opacity`}
+                >
+                    <svg
+                        stroke="currentColor"
+                        fill="none"
+                        stroke-width="3"
+                        viewBox="0 0 24 24"
+                        height="20"
+                        width="20"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path d="m15 18-6-6 6-6"></path>
+                    </svg>
+                    <span class="label-back">Atrás</span>
+                </button>
+
+                <div
+                    class="absolute left-1/2 -translate-x-1/2 text-center pointer-events-none w-1/2"
+                >
+                    <h2
+                        class="modal-title-text text-lg font-bold text-black dark:text-white tracking-tight truncate"
+                    >
+                        {title}
+                    </h2>
+                </div>
+
+                <button
+                    id={`${id}-close`}
+                    class="p-2 -mr-2 text-[#007AFF] font-bold active:opacity-50 transition-opacity ml-auto"
+                >
+                    <span class="label-done">Listo</span>
+                </button>
+            </header>
+
+            <div
+                class="modal-scroll-container flex-1 overflow-y-auto px-6 py-8 custom-scrollbar scroll-smooth no-scrollbar"
+            >
+                <div
+                    class="modal-body-content opacity-0 translate-y-4 transition-all duration-400 ease-out"
+                >
+                    <slot />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style is:global>
+    .modal-overlay.is-active {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .modal-overlay.is-active .modal-content-box {
+        transform: translateY(0) scale(1);
+    }
+    .modal-overlay.is-active .modal-body-content {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+
+<script define:vars={{ id }}>
+    const overlay = document.getElementById(`${id}-overlay`);
+    const closeBtn = document.getElementById(`${id}-close`);
+    const backBtn = document.getElementById(`${id}-back`);
+
+    function close() {
+        overlay?.classList.remove("is-active");
+        document.body.style.overflow = "";
+    }
+
+    closeBtn?.addEventListener("click", close);
+    overlay?.addEventListener("click", (e) => e.target === overlay && close());
+
+    window.addEventListener(`open-modal-${id}`, () => {
+        overlay?.classList.add("is-active");
+        document.body.style.overflow = "hidden";
+    });
+
+    window.addEventListener("langChanged", (e) => {
+        const lang = e.detail;
+        const labelsBack = overlay?.querySelectorAll(".label-back");
+        const labelsDone = overlay?.querySelectorAll(".label-done");
+
+        labelsBack?.forEach(
+            (el) => (el.textContent = lang === "es" ? "Atrás" : "Back"),
+        );
+        labelsDone?.forEach(
+            (el) => (el.textContent = lang === "es" ? "Listo" : "Done"),
+        );
+    });
+</script>

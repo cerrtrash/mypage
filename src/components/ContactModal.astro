@@ -1,0 +1,71 @@
+---
+import ModalWrapper from "./ModalWrapper.astro";
+import esData from "../data/es.json";
+import enData from "../data/en.json";
+
+const translations = { es: esData, en: enData };
+const Icons = {
+    Mail: `<svg stroke="currentColor" fill="none" stroke-width="2.5" viewBox="0 0 24 24" height="40" width="40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>`,
+    Send: `<svg stroke="currentColor" fill="none" stroke-width="3" viewBox="0 0 24 24" height="20" width="20" xmlns="http://www.w3.org/2000/svg"><line x1="22" y1="2" x2="11" y2="13"></line><polyline points="22 2 15 22 11 13 2 9 22 2"></polyline></svg>`,
+};
+---
+
+<ModalWrapper id="contact" title="Contacto">
+    <div class="text-center py-10 space-y-10">
+        <div class="relative w-32 h-32 mx-auto">
+            <div class="absolute inset-0 bg-rose-500 blur-3xl opacity-20"></div>
+            <div
+                class="relative w-full h-full bg-rose-500 rounded-[2.5rem] flex items-center justify-center text-white shadow-2xl shadow-rose-500/30"
+            >
+                <Fragment set:html={Icons.Mail} />
+            </div>
+        </div>
+        <div class="space-y-4 px-4">
+            <h3
+                id="contact-title"
+                class="text-3xl font-black dark:text-white tracking-tight"
+            >
+                {translations.es.modals.contact.title}
+            </h3>
+            <p
+                id="contact-desc"
+                class="text-lg font-medium text-slate-500 dark:text-slate-400 leading-relaxed"
+            >
+                {translations.es.modals.contact.description}
+            </p>
+        </div>
+        <a
+            id="contact-link"
+            href={`mailto:${translations.es.modals.contact.email}`}
+            class="pointer-events-none opacity-50 inline-flex items-center justify-center gap-3 px-12 py-5 bg-[#007AFF] text-white rounded-full font-bold text-lg shadow-xl shadow-blue-500/20 w-full sm:w-auto active:scale-95 transition-all"
+        >
+            <span id="contact-btn-text"
+                >{translations.es.modals.contact.buttonText}</span
+            >
+            <Fragment set:html={Icons.Send} />
+        </a>
+    </div>
+</ModalWrapper>
+
+<script>
+    import esData from "../data/es.json";
+    import enData from "../data/en.json";
+    const translations: any = { es: esData, en: enData };
+
+    window.addEventListener("langChanged", (e: any) => {
+        const lang = e.detail;
+        const data = translations[lang].modals.contact;
+
+        const titleEl = document.getElementById("contact-title");
+        const descEl = document.getElementById("contact-desc");
+        const btnTextEl = document.getElementById("contact-btn-text");
+        const mainTitleEl = document.querySelector(
+            "#contact-overlay .modal-title-text",
+        );
+
+        if (titleEl) titleEl.textContent = data.title;
+        if (descEl) descEl.textContent = data.description;
+        if (btnTextEl) btnTextEl.textContent = data.buttonText;
+        if (mainTitleEl) mainTitleEl.textContent = data.title;
+    });
+</script>

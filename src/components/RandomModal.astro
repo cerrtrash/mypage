@@ -1,0 +1,81 @@
+---
+import ModalWrapper from "./ModalWrapper.astro";
+import esData from "../data/es.json";
+import enData from "../data/en.json";
+
+const translations = { es: esData, en: enData };
+---
+
+<ModalWrapper id="random" title="Bitácora" maxWidth="lg:max-w-3xl">
+    <div id="blog-container" class="space-y-12 pb-20"></div>
+</ModalWrapper>
+
+<script>
+    import esData from "../data/es.json";
+    import enData from "../data/en.json";
+    const translations: any = { es: esData, en: enData };
+    let currentLang = localStorage.getItem("lang") || "es";
+
+    function renderBlog() {
+        const container = document.getElementById("blog-container");
+        const data = translations[currentLang].modals.random;
+        const titleEl = document.querySelector(
+            "#random-overlay .modal-title-text",
+        );
+
+        if (titleEl) titleEl.textContent = data.title;
+        if (!container) return;
+
+        container.innerHTML = data.posts
+            .map(
+                (post: any) => `
+            <article class="relative pl-8 sm:pl-10 before:absolute before:left-0 before:top-2 before:bottom-0 before:w-px before:bg-slate-200 dark:before:bg-white/10">
+
+                <div class="absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-[#007AFF] shadow-[0_0_10px_#007AFF]"></div>
+                
+                <header class="mb-4">
+                    <time class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1 block">
+                        ${new Date(post.date).toLocaleDateString(currentLang === "es" ? "es-ES" : "en-US", { day: "numeric", month: "long", year: "numeric" })}
+                    </time>
+                    <h3 class="text-xl sm:text-2xl font-black text-black dark:text-white leading-tight">
+                        ${post.title}
+                    </h3>
+                </header>
+
+                <div class="space-y-4">
+                    ${post.content
+                        .map((block: any) => {
+                            if (block.type === "text") {
+                                return `<p class="text-slate-600 dark:text-slate-400 text-base font-medium leading-relaxed">${block.text}</p>`;
+                            }
+                            if (block.type === "media") {
+                                return `
+                                <div class="py-2 inline-block">
+                                    <img 
+                                        src="${block.url}" 
+                                        loading="lazy" 
+                                        class="max-w-full h-auto block" 
+                                        alt=""
+                                    />
+                                </div>
+                            `;
+                            }
+                            return "";
+                        })
+                        .join("")}
+                </div>
+            </article>
+        `,
+            )
+            .join("");
+    }
+
+    renderBlog();
+
+    window.addEventListener("langChanged", (e: any) => {
+        currentLang = e.detail;
+        renderBlog();
+    });
+
+    window.addEventListener("open-modal-random", renderBlog);
+</script>

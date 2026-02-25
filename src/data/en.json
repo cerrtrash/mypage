@@ -1,0 +1,95 @@
+{
+    "nav": {
+        "about": "About",
+        "projects": "Projects",
+        "random": "Blog",
+        "contact": "Contact"
+    },
+    "modals": {
+        "about": {
+            "title": "About Me",
+            "description": "Hi! I'm a Software Development Engineering student from El Salvador. I consider myself a logic and problem-solving enthusiast, always seeking projects that take me out of my comfort zone and force me to learn something new. My development philosophy is based on the elegance of clean code and the implementation of best practices that ensure the sustainability of every product. What I enjoy most about this journey is the opportunity to collaborate and share knowledge; I believe the best way to solidify what I know is by helping others understand it too."
+        },
+        "projects": {
+            "title": "My Projects",
+            "list": [
+                {
+                    "id": "p1",
+                    "title": "MarkZero",
+                    "shortDescription": "Static site generator created with Markdown",
+                    "image": "markzero.png",
+                    "tags": [
+                        "Python"
+                    ],
+                    "year": "2026",
+                    "status": "In Development",
+                    "blocks": [
+                        {
+                            "type": "text",
+                            "content": "MarkZero is a static site generator built with Markdown, using predefined styles that are fully customizable via CSS!"
+                        },
+                        {
+                            "type": "image",
+                            "url": "markzerowork.GIF",
+                            "caption": "Easily configure and create all the pages you can imagine!!"
+                        },
+                        {
+                            "type": "text",
+                            "content": "MarkZero was created with the need for speed when documenting. With MarkZero, you can create multiple pages easily without heavy configuration!"
+                        },
+                        {
+                            "type": "text",
+                            "content": "This project continues in active development to include more themes, better SEO optimizations, and an even more powerful CLI. Stay tuned for updates!"
+                        },
+                        {
+                            "type": "buttons",
+                            "items": [
+                                {
+                                    "label": "Website",
+                                    "url": "https://markzero.netlify.app",
+                                    "icon": "globe"
+                                },
+                                {
+                                    "label": "GitHub",
+                                    "url": "https://github.com/cerrtrash/markzero",
+                                    "icon": "github"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "random": {
+            "title": "Logbook",
+            "description": "Updates, thoughts, and random stuff.",
+            "posts": [
+                {
+                    "id": "post-1",
+                    "title": "MarkZero Launch",
+                    "date": "2024-02-13",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": "Today I finally published the first stable version of MarkZero. Managing Markdown parsers was a challenge, but the result is worth it."
+                        },
+                        {
+                            "type": "media",
+                            "url": "markzero.png"
+                        },
+                        {
+                            "type": "text",
+                            "text": "I hope you find it useful for your documentation!"
+                        }
+                    ]
+                }
+            ]
+        },
+        "contact": {
+            "title": "Let's Connect",
+            "description": "At the moment, I'm not receiving new messages, but you can follow me on my social media to stay updated on what I'm doing.",
+            "buttonText": "Unavailable",
+            "email": "hello@danielcerritos.com"
+        }
+    }
+}

@@ -1,10 +1,9 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
-import sitemap from '@astrojs/sitemap'; // <-- nuevo
+import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 
-// https://astro.build/config
 export default defineConfig({
-  site: 'https://bydaniel.site', // <-- MUY IMPORTANTE para el sitemap
-  integrations: [tailwind(), sitemap()], // <-- agrega el plugin aquí
+  site: 'https://bydaniel.site',
+  integrations: [tailwind(), sitemap(), react()],
 });

@@ -1,26 +1,358 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Menu from '../components/Menu.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Footer from '../components/Footer.astro';
-import Projects from '../components/Projects.astro';
-import Skills from '../components/Skills.astro';
-import Form from '../components/Form.astro';
+import Layout from "../layouts/Layout.astro";
+import AboutModal from "../components/AboutModal.astro";
+import ProjectsModal from "../components/ProjectsModal.astro";
+import RandomModal from "../components/RandomModal.astro";
+import ContactModal from "../components/ContactModal.astro";
+import esData from "../data/es.json";
+import enData from "../data/en.json";
+import {
+	LuUser,
+	LuLayoutGrid,
+	LuSparkles,
+	LuPhone,
+	LuGithub,
+	LuTwitter,
+	LuYoutube,
+	LuSun,
+	LuMoon,
+	LuSend,
+	LuLanguages,
+} from "react-icons/lu";
+import { SiBluesky } from "react-icons/si";
 
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const translations = { es: esData, en: enData };
+const name = "Daniel Cerritos";
+const letters = name.split("");
 ---
-<link rel="icon" type="image/svg+xml" href="danielcerritos.svg"/>
-<body class="bg-white text-black dark:bg-black dark:text-white transition-colors duration-300">
-	<Layout>
-		<Menu />
-		<Hero />
-		<About />
-		<Skills />
-		<Projects />
-		<Form />
-		<Footer />
-	</Layout>
-</body>
+
+<Layout>
+	<main
+		class="h-[100dvh] w-full overflow-hidden flex flex-col items-center justify-between py-8 px-6 sm:py-12 max-w-7xl mx-auto relative select-none"
+	>
+		<div
+			class="fixed top-6 left-6 z-[100] flex items-center gap-2 px-3 py-1.5 bg-amber-500/10 dark:bg-amber-400/5 backdrop-blur-2xl border border-amber-500/20 dark:border-amber-400/10 rounded-full shadow-sm animate-ios-reveal"
+		>
+			<div class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse">
+			</div>
+			<span
+				id="status-text"
+				class="text-[9px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-400/80"
+			>
+				En Desarrollo
+			</span>
+		</div>
+
+		<div
+			class="fixed top-6 right-6 z-[100] flex items-center gap-1 p-1 bg-white/40 dark:bg-[#1C1C1E]/40 backdrop-blur-2xl border border-white/20 dark:border-white/5 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.1)]"
+		>
+			<button
+				id="lang-toggle"
+				class="p-1.5 rounded-full text-slate-800 dark:text-white hover:bg-white/50 dark:hover:bg-white/10 transition-all active:scale-95 flex items-center justify-center"
+				aria-label="Change Language"
+			>
+				<LuLanguages className="w-4 h-4" />
+			</button>
+			<div class="w-px h-3 bg-slate-300 dark:bg-slate-700 mx-0.5"></div>
+			<button
+				id="theme-toggle"
+				class="p-1.5 rounded-full hover:bg-white/50 dark:hover:bg-white/10 transition-all active:scale-95 group"
+			>
+				<div
+					id="theme-icon-container"
+					class="w-4 h-4 flex items-center justify-center"
+				>
+					<LuSun
+						id="sun-icon"
+						className="w-3.5 h-3.5 hidden dark:block text-amber-400 drop-shadow-[0_0_5px_rgba(251,191,36,0.3)]"
+					/>
+					<LuMoon
+						id="moon-icon"
+						className="w-3.5 h-3.5 block dark:hidden text-indigo-500 group-hover:text-indigo-600"
+					/>
+				</div>
+			</button>
+		</div>
+
+		<header class="w-full text-center mt-8 sm:mt-0 animate-ios-reveal">
+			<h1
+				id="hero-title"
+				class="group relative inline-block text-5xl sm:text-7xl lg:text-8xl font-black text-[#1D1D1F] dark:text-white leading-tight cursor-default select-none"
+			>
+				<span class="relative flex">
+					{
+						letters.map((char, i) => (
+							<span class="relative inline-block overflow-hidden h-[1.2em] px-[0.03em]">
+								<span
+									class="inline-block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+									style={`transition-delay: ${i * 25}ms`}
+								>
+									{char === " " ? "\u00A0" : char}
+								</span>
+								<span
+									class="absolute left-0 top-0 w-full text-center inline-block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] translate-y-[110%] group-hover:translate-y-0 text-[#007AFF]"
+									style={`transition-delay: ${i * 25}ms`}
+								>
+									{char === " " ? "\u00A0" : char}
+								</span>
+							</span>
+						))
+					}
+				</span>
+			</h1>
+			<div class="mt-4 animate-ios-reveal" style="animation-delay: 0.1s;">
+				<p
+					id="hero-subtitle"
+					class="text-[10px] sm:text-xs font-black uppercase tracking-[0.4em] text-slate-400 dark:text-slate-500 opacity-80"
+				>
+					cerrtrash
+				</p>
+			</div>
+		</header>
+
+		<div
+			class="w-full max-w-sm sm:max-w-xl lg:max-w-6xl grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 animate-ios-reveal"
+			style="animation-delay: 0.1s;"
+		>
+			<button
+				data-modal-target="about"
+				class="group relative flex flex-col justify-between aspect-square lg:aspect-auto lg:h-56 bg-white/60 dark:bg-[#1C1C1E]/60 backdrop-blur-xl border border-white/20 dark:border-white/5 rounded-[2.2rem] sm:rounded-[2.5rem] p-5 sm:p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-white dark:hover:bg-[#1C1C1E] hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/10 active:scale-[0.94] shadow-sm"
+			>
+				<div
+					class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-500 rounded-xl sm:rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+				>
+					<LuUser className="w-5 h-5 sm:w-6 sm:h-6" />
+				</div>
+				<div>
+					<h3
+						id="nav-about"
+						class="text-xl sm:text-2xl font-bold dark:text-white mb-0.5 sm:mb-1"
+					>
+						Sobre mí
+					</h3>
+					<p
+						id="nav-about-desc"
+						class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-widest"
+					>
+						Bio
+					</p>
+				</div>
+			</button>
+
+			<button
+				data-modal-target="projects"
+				class="group relative flex flex-col justify-between aspect-square lg:aspect-auto lg:h-56 bg-white/60 dark:bg-[#1C1C1E]/60 backdrop-blur-xl border border-white/20 dark:border-white/5 rounded-[2.2rem] sm:rounded-[2.5rem] p-5 sm:p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-white dark:hover:bg-[#1C1C1E] hover:-translate-y-2 hover:shadow-2xl hover:shadow-green-500/10 active:scale-[0.94] shadow-sm"
+			>
+				<div
+					class="w-10 h-10 sm:w-12 sm:h-12 bg-green-500 rounded-xl sm:rounded-2xl flex items-center justify-center text-white shadow-lg shadow-green-500/20 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+				>
+					<LuLayoutGrid className="w-5 h-5 sm:w-6 sm:h-6" />
+				</div>
+				<div>
+					<h3
+						id="nav-projects"
+						class="text-xl sm:text-2xl font-bold dark:text-white mb-0.5 sm:mb-1"
+					>
+						Proyectos
+					</h3>
+					<p
+						id="nav-projects-desc"
+						class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-widest"
+					>
+						Portfolio
+					</p>
+				</div>
+			</button>
+
+			<button
+				data-modal-target="random"
+				class="group relative flex flex-col justify-between aspect-square lg:aspect-auto lg:h-56 bg-white/60 dark:bg-[#1C1C1E]/60 backdrop-blur-xl border border-white/20 dark:border-white/5 rounded-[2.2rem] sm:rounded-[2.5rem] p-5 sm:p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-white dark:hover:bg-[#1C1C1E] hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/10 active:scale-[0.94] shadow-sm"
+			>
+				<div
+					class="w-10 h-10 sm:w-12 sm:h-12 bg-orange-500 rounded-xl sm:rounded-2xl flex items-center justify-center text-white shadow-lg shadow-orange-500/20 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+				>
+					<LuSparkles className="w-5 h-5 sm:w-6 sm:h-6" />
+				</div>
+				<div>
+					<h3
+						id="nav-random"
+						class="text-xl sm:text-2xl font-bold dark:text-white mb-0.5 sm:mb-1"
+					>
+						Random
+					</h3>
+					<p
+						id="nav-random-desc"
+						class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-widest"
+					>
+						Log
+					</p>
+				</div>
+			</button>
+
+			<button
+				data-modal-target="contact"
+				class="group relative flex flex-col justify-between aspect-square lg:aspect-auto lg:h-56 bg-rose-500 rounded-[2.2rem] sm:rounded-[2.5rem] p-5 sm:p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-rose-600 hover:-translate-y-2 hover:shadow-2xl hover:shadow-rose-500/40 active:scale-[0.94] shadow-lg shadow-rose-500/20"
+			>
+				<div
+					class="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-md rounded-xl sm:rounded-2xl flex items-center justify-center text-white border border-white/20 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+				>
+					<LuPhone className="w-5 h-5 sm:w-6 sm:h-6" />
+				</div>
+				<div>
+					<h3
+						id="nav-contact"
+						class="text-xl sm:text-2xl font-bold text-white mb-0.5 sm:mb-1"
+					>
+						Contacto
+					</h3>
+					<p
+						id="nav-contact-desc"
+						class="text-[10px] sm:text-xs font-bold text-white/70 uppercase tracking-widest"
+					>
+						Email
+					</p>
+				</div>
+			</button>
+		</div>
+
+		<AboutModal />
+		<ProjectsModal />
+		<RandomModal />
+		<ContactModal />
+
+		<footer
+			class="w-full max-w-sm sm:max-w-md animate-ios-reveal pb-4 sm:pb-0"
+			style="animation-delay: 0.2s;"
+		>
+			<div
+				class="flex items-center justify-center gap-3 sm:gap-4 p-3 bg-white/30 dark:bg-white/5 backdrop-blur-3xl border border-white/20 dark:border-white/5 rounded-[2.5rem] shadow-sm"
+			>
+				<a
+					href="https://github.com/cerrtrash"
+					target="_blank"
+					class="p-3 bg-white dark:bg-white/10 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all active:scale-90 shadow-sm group"
+				>
+					<LuGithub className="w-5 h-5" />
+				</a>
+
+				<a
+					href="https://bsky.app/profile/cerrtrash.bsky.social"
+					target="_blank"
+					class="p-3 bg-white dark:bg-white/10 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all active:scale-90 shadow-sm group"
+				>
+					<SiBluesky className="w-5 h-5" />
+				</a>
+				<a
+					href="https://www.youtube.com/@cerrpuffs"
+					target="_blank"
+					class="p-3 bg-white dark:bg-white/10 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all active:scale-90 shadow-sm group"
+				>
+					<LuYoutube className="w-5 h-5" />
+				</a>
+				<div
+					class="hidden sm:block w-px h-6 bg-black/5 dark:bg-white/10 mx-2"
+				>
+				</div>
+				<p
+					class="hidden sm:block text-[10px] font-black text-slate-400 uppercase tracking-widest whitespace-nowrap"
+				>
+					Cerrtrash &copy; 2024
+				</p>
+			</div>
+		</footer>
+	</main>
+</Layout>
+
+<script>
+	import esData from "../data/es.json";
+	import enData from "../data/en.json";
+
+	const translations: any = { es: esData, en: enData };
+	let currentLang = localStorage.getItem("lang") || "es";
+
+	const elements = {
+		heroTitle: document.getElementById("hero-title"),
+		heroSubtitle: document.getElementById("hero-subtitle"),
+		navAbout: document.getElementById("nav-about"),
+		navAboutDesc: document.getElementById("nav-about-desc"),
+		navProjects: document.getElementById("nav-projects"),
+		navProjectsDesc: document.getElementById("nav-projects-desc"),
+		navRandom: document.getElementById("nav-random"),
+		navRandomDesc: document.getElementById("nav-random-desc"),
+		navContact: document.getElementById("nav-contact"),
+		navContactDesc: document.getElementById("nav-contact-desc"),
+		langBtn: document.getElementById("lang-toggle"),
+		statusText: document.getElementById("status-text"),
+	};
+
+	function updateLanguage() {
+		const data = translations[currentLang];
+
+		if (elements.navAbout) elements.navAbout.textContent = data.nav.about;
+		if (elements.navAboutDesc)
+			elements.navAboutDesc.textContent =
+				currentLang === "es" ? "Bio" : "Bio";
+		if (elements.navProjects)
+			elements.navProjects.textContent = data.nav.projects;
+		if (elements.navProjectsDesc)
+			elements.navProjectsDesc.textContent =
+				currentLang === "es" ? "Portfolio" : "Portfolio";
+		if (elements.navRandom)
+			elements.navRandom.textContent = data.nav.random;
+		if (elements.navRandomDesc)
+			elements.navRandomDesc.textContent =
+				currentLang === "es" ? "Bitácora" : "Logbook";
+		if (elements.navContact)
+			elements.navContact.textContent = data.nav.contact;
+		if (elements.navContactDesc)
+			elements.navContactDesc.textContent =
+				currentLang === "es" ? "Email" : "Email";
+		if (elements.statusText)
+			elements.statusText.textContent =
+				currentLang === "es" ? "En Desarrollo" : "Work in Progress";
+
+		localStorage.setItem("lang", currentLang);
+		window.dispatchEvent(
+			new CustomEvent("langChanged", { detail: currentLang }),
+		);
+	}
+
+	document.querySelectorAll("[data-modal-target]").forEach((btn) =>
+		btn.addEventListener("click", () => {
+			const id = btn.getAttribute("data-modal-target");
+			if (id) window.dispatchEvent(new CustomEvent(`open-modal-${id}`));
+		}),
+	);
+
+	document.getElementById("lang-toggle")?.addEventListener("click", () => {
+		currentLang = currentLang === "es" ? "en" : "es";
+		updateLanguage();
+	});
+
+	document.getElementById("theme-toggle")?.addEventListener("click", () => {
+		const isDark = document.documentElement.classList.toggle("dark");
+		localStorage.setItem("theme", isDark ? "dark" : "light");
+	});
+
+	updateLanguage();
+</script>
+
+<style>
+	button:hover {
+		transform: translateY(-4px);
+	}
+	button:active {
+		transform: scale(0.94);
+	}
+
+	.wavy-line-path {
+		stroke-dasharray: 1000;
+		stroke-dashoffset: 1000;
+		transition: stroke-dashoffset 0.8s ease-in-out;
+		color: #007aff;
+	}
+
+	h1:hover .wavy-line-path {
+		stroke-dashoffset: 0;
+	}
+</style>
