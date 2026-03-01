@@ -26,7 +26,7 @@ const name = "Daniel Cerritos";
 const letters = name.split("");
 ---
 
-<Layout>
+<Layout title="Daniel Cerritos | Fullstack Developer & Designer de El Salvador">
 	<main
 		class="h-[100dvh] w-full overflow-hidden flex flex-col items-center justify-between py-8 px-6 sm:py-12 max-w-7xl mx-auto relative select-none"
 	>
@@ -78,8 +78,13 @@ const letters = name.split("");
 			<h1
 				id="hero-title"
 				class="group relative inline-block text-5xl sm:text-7xl lg:text-8xl font-black text-[#1D1D1F] dark:text-white leading-tight cursor-default select-none"
+				aria-label="Daniel Cerritos"
 			>
-				<span class="relative flex">
+				<!-- SEO-only hidden text -->
+				<span class="sr-only"
+					>Daniel Cerritos - Cerrtrash Portfolio</span
+				>
+				<span class="relative flex" aria-hidden="true">
 					{
 						letters.map((char, i) => (
 							<span class="relative inline-block overflow-hidden h-[1.2em] px-[0.03em]">
@@ -260,6 +265,23 @@ const letters = name.split("");
 				</p>
 			</div>
 		</footer>
+
+		<!-- SEO Content Boost -->
+		<section class="sr-only">
+			<h2>Daniel Cerritos - Cerrtrash</h2>
+			<p>
+				Soy Daniel Cerritos, también conocido como Cerrtrash. Soy un
+				Ingeniero en Desarrollo de Software de El Salvador apasionado
+				por el diseño UI/UX y el desarrollo web fullstack. Mi portfolio
+				incluye proyectos como MarkZero, un creador de sitios web
+				estáticos minimalistas.
+			</p>
+			<p>
+				Especializado en JavaScript, Astro.js, React y Python. Siempre
+				buscando crear experiencias de usuario excepcionales y código
+				limpio.
+			</p>
+		</section>
 	</main>
 </Layout>
 

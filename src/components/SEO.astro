@@ -1,0 +1,79 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalURL?: URL | string;
+  lang?: string;
+}
+
+const {
+  title = "Daniel Cerritos | Portfolio & Student Developer",
+  description = "Daniel Cerritos (Cerrtrash) - Student Software Developer de El Salvador. Especializado en crear experiencias digitales minimalistas y potentes.",
+  image = "/danielcerritos.png", 
+  canonicalURL = Astro.url,
+  lang = "es",
+} = Astro.props;
+
+const siteName = "Daniel Cerritos";
+const twitterHandle = "@cerrtrash"; 
+---
+
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content={Astro.url} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+
+
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:title" content={title} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:site" content={twitterHandle} />
+<meta property="twitter:creator" content={twitterHandle} />
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Daniel Cerritos",
+  "url": "https://bydaniel.site",
+  "image": "https://bydaniel.site/danielcerritos.png",
+  "sameAs": [
+    "https://github.com/cerrtrash",
+    "https://bsky.app/profile/cerrtrash.bsky.social",
+    "https://www.youtube.com/@cerrpuffs"
+  ],
+  "jobTitle": "Student Software Developer",
+  "description": description,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "El Salvador"
+  }
+})}>
+</script>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Daniel Cerritos",
+  "url": "https://bydaniel.site",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://bydaniel.site/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+})}>
+</script>
+
+
+<meta name="keywords" content="Daniel Cerritos, Cerrtrash, Fullstack Developer, El Salvador, Software Engineer, Portfolio, UI/UX, Web Design, Astro.js, React" />
+<meta name="author" content="Daniel Cerritos" />

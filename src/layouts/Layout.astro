@@ -1,26 +1,33 @@
 ---
+import SEO from "../components/SEO.astro";
+
 interface Props {
   title?: string;
+  description?: string;
+  image?: string;
+  lang?: string;
 }
 
-const { title = "Cerrtrash | Portfolio" } = Astro.props;
+const { title, description, image, lang = "es" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="Portfolio de Cerrtrash - Fullstack Developer & Designer"
-    />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+
+    <SEO title={title} description={description} image={image} lang={lang} />
+
+    <!-- Alternate languages -->
+    <link rel="alternate" hreflang="es" href="https://bydaniel.site/" />
+    <link rel="alternate" hreflang="en" href="https://bydaniel.site/" />
+    <link rel="alternate" hreflang="x-default" href="https://bydaniel.site/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
